@@ -61,8 +61,8 @@
         <article class="legal-content" id="privacy-article">
           <h1 class="gradient-text">Privacy Policy</h1>
           <div class="legal-meta">
-            <span>Last Updated: May 25, 2026</span>
-            <span>Version: 1.0.0 (MVP)</span>
+            <span>Last Updated: December 28, 2026</span>
+            <span>App version: 1.2.0</span>
           </div>
 
           <!-- Section 1 -->
@@ -72,7 +72,7 @@
               Welcome to the Privacy Policy for the <strong>Buckspense</strong> Android mobile application (referred to as "the App" or "Buckspense") and our supporting landing website <strong>https://buckspense.online/</strong>. 
             </p>
             <p>
-              We believe that your personal and financial datasets belong to you alone. The App has been engineered from the ground up as a **100% offline-first utility**. It runs locally on your Android device with no cloud components. This document outlines how your data is handled on your physical device and when you contact our support desk.
+              We believe that your personal and financial datasets belong to you alone. The App has been engineered from the ground up as a <strong>100% offline utility</strong>. It runs locally on your Android device with no cloud components. This document outlines how your data is handled on your physical device and when you contact our support desk.
             </p>
           </section>
 
@@ -83,7 +83,7 @@
               Because Buckspense is a fully offline application:
             </p>
             <ul class="legal-list">
-              <li><strong>No Server Uploads:</strong> We do **not** run backend servers, user accounts, or synchronization databases. None of your logs, balances, budget allocations, or categories are ever transmitted outside your device.</li>
+              <li><strong>No Server Uploads:</strong> We do <strong>not</strong> run backend servers, user accounts, or synchronization databases. The App does not have Android's internet permission, so it cannot send your expenses, categories, or settings anywhere.</li>
               <li><strong>No Financial Permissions:</strong> The App does not require access to your mobile banking profiles, credit cards, or text message inbox (SMS) to read transaction alerts. All transactions are logged manually by you.</li>
               <li><strong>No Contact Tracing/Location Logs:</strong> The App does not track your physical location, device camera, contacts list, or phone serial indicators.</li>
             </ul>
@@ -93,21 +93,28 @@
           <section class="legal-section" id="local-storage">
             <h2>3. Local Device Storage</h2>
             <p>
-              Any expense item, tag, category, or budget limit you register inside the Buckspense App is stored directly on your physical Android device.
+              Any expense, category, or setting you enter inside the Buckspense App is stored directly on your physical Android device.
             </p>
             <p>
-              The App structures these entries within a highly secure local database (implemented via Android's **Room / SQLite** architecture). This database is placed within the App's **sandboxed private storage** directory. The Android operating system isolates this sandbox, ensuring other programs installed on your phone cannot access or read your financial data files.
+              The App structures these entries within a highly secure local database (implemented via Android's <strong>Room / SQLite</strong> architecture). This database is placed within the App's <strong>sandboxed private storage</strong> directory. The Android operating system isolates this sandbox, so other apps on your phone cannot read it, and it is not uploaded to cloud backups.
             </p>
+            <p>
+              Your data can leave this private storage in two ways, both started by you:
+            </p>
+            <ul class="legal-list">
+              <li><strong>Exported Files:</strong> If you export your expenses to a CSV file, it is saved where you choose. Other apps may be able to read it, and if you choose a cloud folder, that service stores it.</li>
+              <li><strong>Moving to a New Phone:</strong> If you set up a new phone by copying from your old one, Android may copy the App's data to it directly.</li>
+            </ul>
           </section>
 
           <!-- Section 4 -->
           <section class="legal-section" id="future-advertising">
             <h2>4. Future Advertising Considerations</h2>
             <p>
-              While the MVP (Minimum Viable Product) launch of Buckspense is **100% ad-free and contains no advertising tracking code**, we may integrate standard mobile advertisements in future updates to support ongoing developer maintenance.
+              While Buckspense is currently <strong>100% ad-free and contains no advertising tracking code</strong>, we may integrate standard mobile advertisements in future updates to support ongoing developer maintenance.
             </p>
             <p>
-              If mobile ads are integrated in the future:
+              This policy will be updated before that happens. If mobile ads are integrated in the future:
             </p>
             <ul class="legal-list">
               <li>We will integrate standard advertising networks, specifically <strong>Google AdMob</strong>.</li>
@@ -123,7 +130,10 @@
               Other than potential future standard ad SDK integrations (disclosed above), we do not integrate third-party data brokers or marketing analytics libraries.
             </p>
             <p>
-              The App is downloaded through the **Google Play Store**. Google may collect standard application installation metrics, crash diagnostics, and operating system statistics under their own terms of service. We do not have access to or control over Google's telemetry systems.
+              The App is downloaded through the <strong>Google Play Store</strong>. Google may collect standard application installation metrics, crash diagnostics, and operating system statistics under their own terms of service. We do not control Google's telemetry systems.
+            </p>
+            <p>
+              This website is separate from the App. <strong>GitHub Pages</strong> hosts it and <strong>Google Fonts</strong> supplies its fonts, so both receive standard connection details, such as your IP address, when you visit. If you send a message through the feedback form, <strong>Web3Forms</strong> delivers it and receives those details too.
             </p>
           </section>
 
@@ -134,8 +144,10 @@
               Since all details reside locally on your device:
             </p>
             <ul class="legal-list">
-              <li>You can delete individual ledger transactions or clear the entire dataset through the App settings drawer at any time.</li>
-              <li><strong>App Uninstallation:</strong> Uninstalling the Buckspense App from your Android device instantly and permanently deletes your local sandboxed SQLite database file, along with all recorded transaction histories. Because we maintain zero cloud backups, deleted data **cannot** be recovered by us.</li>
+              <li>You can delete individual expenses in the App at any time. To delete everything, clear the App's storage in Android's settings or uninstall the App.</li>
+              <li><strong>App Uninstallation:</strong> Uninstalling the Buckspense App from your Android device instantly and permanently deletes your local sandboxed SQLite database file, along with all recorded transaction histories. Because we maintain zero cloud backups, deleted data <strong>cannot</strong> be recovered by us.</li>
+              <li><strong>Exported Files:</strong> CSV files you exported are not removed with the App. Delete them yourself when you no longer need them.</li>
+              <li><strong>Messages to Us:</strong> We keep your messages only as long as needed to handle your enquiry, and you can ask us to delete them at any time.</li>
             </ul>
           </section>
 
@@ -143,11 +155,13 @@
           <section class="legal-section" id="contact">
             <h2>7. Support Desk &amp; Enquiries</h2>
             <p>
-              When you submit an enquiry through the feedback form on our website or email us directly:
+              When you submit an enquiry through the feedback form on our website, or email us directly or from the App's Contact Us screen:
             </p>
             <ul class="legal-list">
-              <li>We collect your email address, name, and the text of your message to respond to your support request.</li>
-              <li>This communication data is used solely to answer your questions and is never shared, leased, or sold to third-party advertising companies.</li>
+              <li>We receive your email address, your name if you give it, and the text of your message.</li>
+              <li>Messages sent through the website form are delivered to our inbox by <strong>Web3Forms</strong>, a third-party form service. Emails are handled by your email provider and ours (Gmail).</li>
+              <li>The App's Contact Us screen opens your own email app with a draft that includes your App and Android version, which you can remove. Nothing is sent unless you send that email.</li>
+              <li>This communication data is used solely to answer your questions and improve the App, and is never shared, leased, or sold to third-party advertising companies.</li>
             </ul>
             <p>
               For any questions regarding our offline security guidelines or to submit suggestions, reach out to our team at:
