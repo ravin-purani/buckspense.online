@@ -1,13 +1,12 @@
 /**
  * buckspense.online - Premium Interactive Scripting
- * Handles sticky nav styling, mobile menu toggles, mockup details, and modern scroll hooks.
+ * Handles sticky nav styling, mobile menu toggles, active navigation, and the feedback form.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   setupStickyHeader();
   setupMobileNav();
   setupActiveNavigation();
-  animateDashboardMockup();
   setupCopyrightYear();
   setupFeedbackForm();
 });
@@ -51,8 +50,11 @@ function setupMobileNav() {
 
   // Close nav on clicking links or outer clicks
   document.addEventListener('click', (e) => {
-    if (!siteNav.contains(e.target) && !toggleBtn.contains(e.target) && siteNav.classList.contains('open')) {
+    if (!siteNav.classList.contains('open') || toggleBtn.contains(e.target)) return;
+
+    if (e.target.closest('.site-nav a') || !siteNav.contains(e.target)) {
       siteNav.classList.remove('open');
+      toggleBtn.setAttribute('aria-expanded', 'false');
       toggleBtn.innerHTML = '&#9776;';
     }
   });
@@ -73,26 +75,6 @@ function setupActiveNavigation() {
       link.classList.remove('active');
     }
   });
-}
-
-/**
- * Animate the Dashboard Showcase Mockup elements dynamically
- */
-function animateDashboardMockup() {
-  const bars = document.querySelectorAll('.chart-bar');
-  if (!bars.length) return;
-
-  // Define target heights for mockup bars representing expenses/savings
-  const targetHeights = ['40%', '70%', '55%', '90%', '65%', '85%', '95%'];
-
-  // Trigger animations with a staggered intro effect
-  setTimeout(() => {
-    bars.forEach((bar, index) => {
-      if (targetHeights[index]) {
-        bar.style.height = targetHeights[index];
-      }
-    });
-  }, 300);
 }
 
 /**
