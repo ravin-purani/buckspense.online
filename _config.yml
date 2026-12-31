@@ -1,0 +1,3 @@
+# GitHub Pages publishes every file in this repo unless it is listed here.
+exclude:
+  - CLAUDE.md
